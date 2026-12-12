@@ -4,7 +4,7 @@ The purpose of this database is to create a graphical and accessible database fo
 
 # Instructions on how to setup the database
 
-Step zero: Download Visual Studio Code from the internet. This is the simplest IDE to use, as the database was built using it.
+Step zero: Download Visual Studio Code from the internet. This is the simplest IDE to use, as the database was built using it. You can use any other IDE of your choice, as long as it supports Python.
 
 
 Step one: Open the folder in Visual Studio Code, and make sure that the folder matches the one that is open in the terminal. If this matches, ignore the rest of step one. If not, then, using the terminal, access the folder that the database is stored in. For example, "cd "Coursework 2"" (without the surrounding quotation marks).
