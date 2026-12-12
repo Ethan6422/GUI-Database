@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Loan {{ loan.id }}{% endblock %}
+{% block content %}
+
+<h1>Loan {{ loan.id }}</h1>
+<dl class="row">                                            <!--col-sm-3 is a label, col-sm-9 is a field-->
+  <dt class="col-sm-3">Book ID</dt>
+  <dd class="col-sm-9">{{ loan.book_id }}</dd>
+  <dt class="col-sm-3">Book Title</dt>
+  <dd class="col-sm-9">{{ book.title }}</dd>
+  <dt class="col-sm-3">Member ID</dt>
+  <dd class="col-sm-9">{{ loan.member_id }}</dd>
+  <dt class="col-sm-3">Member Name</dt>
+  <dd class="col-sm-9">{{ member.name }}</dd>
+  <dt class="col-sm-3">Borrowed On</dt>
+  <dd class="col-sm-9">{{ loan.borrowed_on }}</dd>
+  <dt class="col-sm-3">Due On</dt>
+  <dd class="col-sm-9">{{ loan.due_on }}</dd>
+  <dt class="col-sm-3">Returned On</dt>
+  <dd class="col-sm-9">{{ loan.returned_on or "" }}</dd>
+</dl>
+
+<th></th>
+
+<form method="get" action="{{ url_for('remove_loan', loan_id=loan.id) }}">    <!--Button that allows for the deletion of the loan-->
+  <button class="btn btn-link btn-sm text-danger p-0">Delete Loan</button>
+</form>
+
+<a href="{{ url_for('loans') }}">Back to loans</a>          <!--Hyperlink that takes you back to the previous page-->
+{% endblock %}

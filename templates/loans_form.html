@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ heading|default("Add a loan") }}{% endblock %}
+{% block content %}
+<h1>{{ heading|default("Add a loan") }}</h1>        <!--Allows the heading to change depeiding on if the user is adding or editing a form-->
+
+{% if errors %}                               <!--START-->
+<div class="alert alert-danger">
+  <p>Please fix these problems:</p>
+  <ul>
+    {% for error in errors %}
+    <li>{{ error }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}                                   <!--END: Sends an error box back if bad data has been added. Data is not added to the database-->
+
+<form method="post">                          <!--Boxes for the user to insert data. Validation is handled in app.py-->
+  <div class="mb-3">
+    <label for="book_id" class="form-label">Book</label>
+    <select id="book_id" name="book_id" class="form-select" required>
+      <option value="">Select a book</option>
+      {% for book in books %}
+      <option value="{{ book.id }}" {% if values.book_id|string == book.id|string %}selected{% endif %}>{{ book.title }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label for="member_id" class="form-label">Member</label>
+    <select id="member_id" name="member_id" class="form-select" required>
+      <option value="">Select a member</option>
+      {% for member in members %}
+      <option value="{{ member.id }}" {% if values.member_id|string == member.id|string %}selected{% endif %}>{{ member.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label for="borrowed_on" class="form-label">Borrowed On</label>
+    <input id="borrowed_on" name="borrowed_on" type="date" class="form-control" value="{{ values.borrowed_on }}" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="due_on" class="form-label">Due On</label>
+    <input id="due_on" name="due_on" type="date" class="form-control" value="{{ values.due_on }}" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="returned_on" class="form-label">Returned On</label>
+    <input id="returned_on" name="returned_on" type="date" class="form-control" value="{{ values.returned_on or '' }}">
+  </div>
+  
+  <button class="btn btn-primary">Save</button>
+</form>
+{% endblock %}

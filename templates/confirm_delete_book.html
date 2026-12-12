@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ book.title }}{% endblock %}
+{% block content %}
+
+<h1>Delete {{ book.title }}?</h1>
+<p>This deletes {{ book.title }} from the library system. It cannot be undone.</p>
+
+<form method="post">
+    <button class="btn btn-danger">Yes, delete</button>         <!--Button to proceed with deletion-->
+    <a class="btn btn-link" href="{{ url_for('show_book', book_id=book.id) }}">No, keep it</a>        <!--Button to cancel deletion-->
+</form>
+{% endblock %}

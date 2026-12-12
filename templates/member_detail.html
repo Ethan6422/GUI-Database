@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ member.name }}{% endblock %}
+{% block content %}
+<h1>{{ member.name }}</h1>
+
+<dl class="row">                                    <!--col-sm-3 is a label, col-sm-9 is a field-->
+  <dt class="col-sm-3">ID</dt>
+  <dd class="col-sm-9">{{ member.id }}</dd>
+  <dt class="col-sm-3">Email</dt>
+  <dd class="col-sm-9">{{ member.email }}</dd>
+  <dt class="col-sm-3">Phone</dt>
+  <dd class="col-sm-9">{{ member.phone }}</dd>
+  <dt class="col-sm-3">Preferred Contact Method</dt>
+  <dd class="col-sm-9">{{ member.contact_by }}</dd>
+  <dt class="col-sm-3">Joined On</dt>
+  <dd class="col-sm-9">{{ member.joined_on }}</dd>
+</dl>
+
+<h2>Loans</h2>
+
+{% for loan in member.loans %}                      <!--Checks if a member has any loans-->
+<dl class="row">
+  <dt class="col-sm-3">Loan ID</dt>
+  <dt class="col-sm-9">{{ loan.id }}</dt>
+  <dt class="col-sm-3">Book</dt>
+  <dd class="col-sm-9">{{ loan.book.title }}</dd>
+  <dt class="col-sm-3">Borrowed On</dt>
+  <dd class="col-sm-9">{{ loan.borrowed_on }}</dd>
+  <dt class="col-sm-3">Due On</dt>
+  <dd class="col-sm-9">{{ loan.due_on }}</dd>
+  <dt class="col-sm-3">Returned On</dt>
+  <dd class="col-sm-9">{{ loan.returned_on or "" }}</dd>
+</dl>
+{% else %}
+<p>This member has no loans.</p>                  <!--Only appears if the member has no loans-->
+{% endfor %}
+
+<th></th>
+
+<form method="get" action="{{ url_for('remove_member', member_id=member.id) }}">    <!--Button that allows for the deletion of the member-->
+  <button class="btn btn-link btn-sm text-danger p-0">Delete Member</button>
+</form>
+
+<a href="{{ url_for('members') }}">Back to members</a>            <!--Hyperlink that takes you back to the previous page-->
+{% endblock %}

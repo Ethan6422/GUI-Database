@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<h1>{{ book.title }}</h1>
+
+<dl class="row">                                            <!--col-sm-3 is a label, col-sm-9 is a field-->
+  <dt class="col-sm-3">Book ID</dt>
+  <dd class="col-sm-9">{{ book.id }}</dd>
+  <dt class="col-sm-3">Author</dt>
+  <dd class="col-sm-9">{{ book.author }}</dd>
+  <dt class="col-sm-3">Genre</dt>
+  <dd class="col-sm-9">{{ book.genre }}</dd>
+  <dt class="col-sm-3">Year Published</dt>
+  <dd class="col-sm-9">{{ book.year_published }}</dd>
+  <dt class="col-sm-3">Copies</dt>
+  <dd class="col-sm-9">{{ book.copies }}</dd>
+</dl>
+
+<th></th>
+
+<form method="get" action="{{ url_for('remove_book', book_id=book.id) }}">    <!--Button that allows for the deletion of the book-->
+  <button class="btn btn-link btn-sm text-danger p-0">Delete Book</button>
+</form>
+
+<a href="{{ url_for('books') }}">Back to books</a>                    <!--Hyperlink that takes you back to the previous page-->
+{% endblock %}

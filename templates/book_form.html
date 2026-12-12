@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Add a new book{% endblock %}
+{%block content %}
+<h1>{{ heading }}</h1>      <!--Allows the heading to change depeiding on if the user is adding or editing a form-->
+
+{% if errors %}                                     <!--START-->
+<div class="alert alert-danger">
+    <p>Please fix these problems:</p>
+    <ul>
+        {% for error in errors %}
+        <li>{{ error }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}                                         <!--END: Sends an error box back if bad data has been added. Data is not added to the database-->
+
+<form method="post">                        <!--Boxes for the user to insert data. Validation is handled in app.py-->
+    <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input id="title" name="title" class="form-control" value="{{ values.title }}" required maxlength="200">
+    </div>
+    <div class="mb-3">
+        <label for="author" class="form-label">Author</label>
+        <input id="author" name="author" class="form-control" value="{{ values.author }}" required maxlength="200">
+    </div>
+    <div class="mb-3">
+        <label for="genre" class="form-label">Genre</label>
+        <input id="genre" name="genre" class="form-control" value="{{ values.genre }}" required maxlength="50">
+    </div>
+    <div class="mb-3">
+        <label for="year_published" class="form-label">Year Published</label>
+        <input id="year_published" name="year_published" type="number" class="form-control" value="{{ values.year_published }}" type="number" required>
+    </div>
+    <div class="mb-3">
+        <label for="copies" class="form-label">Number of Copies</label>
+        <input id="copies" name="copies" type="number" class="form-control" value="{{ values.copies }}" type="number" required>
+    </div>
+    <button class="btn btn-primary">Save</button>
+</form>
+{% endblock %}

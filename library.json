@@ -1,0 +1,774 @@
+{
+  "name": "Library",
+  "description": "A community library: its books (classic novels), its members, and the loans that link them. A loan with no returned_on date is still out.",
+  "as_of": "2026-11-05",
+  "tables": [
+    {
+      "name": "books",
+      "primary_key": "id",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "author",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "genre",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "year_published",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "copies",
+          "type": "integer",
+          "required": true,
+          "check": "copies >= 0"
+        }
+      ]
+    },
+    {
+      "name": "members",
+      "primary_key": "id",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "phone",
+          "type": "text"
+        },
+        {
+          "name": "contact_by",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "joined_on",
+          "type": "date",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "loans",
+      "primary_key": "id",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "book_id",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "member_id",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "borrowed_on",
+          "type": "date",
+          "required": true
+        },
+        {
+          "name": "due_on",
+          "type": "date",
+          "required": true
+        },
+        {
+          "name": "returned_on",
+          "type": "date",
+          "note": "null while the book is still out"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "column": "book_id",
+          "references": "books"
+        },
+        {
+          "column": "member_id",
+          "references": "members"
+        }
+      ]
+    }
+  ],
+  "data": {
+    "books": [
+      {
+        "id": 1,
+        "title": "Pride and Prejudice",
+        "author": "Jane Austen",
+        "genre": "Romance",
+        "year_published": 1813,
+        "copies": 1
+      },
+      {
+        "id": 2,
+        "title": "Emma",
+        "author": "Jane Austen",
+        "genre": "Romance",
+        "year_published": 1815,
+        "copies": 3
+      },
+      {
+        "id": 3,
+        "title": "Persuasion",
+        "author": "Jane Austen",
+        "genre": "Romance",
+        "year_published": 1817,
+        "copies": 1
+      },
+      {
+        "id": 4,
+        "title": "Jane Eyre",
+        "author": "Charlotte Brontë",
+        "genre": "Romance",
+        "year_published": 1847,
+        "copies": 2
+      },
+      {
+        "id": 5,
+        "title": "Wuthering Heights",
+        "author": "Emily Brontë",
+        "genre": "Gothic",
+        "year_published": 1847,
+        "copies": 1
+      },
+      {
+        "id": 6,
+        "title": "Frankenstein",
+        "author": "Mary Shelley",
+        "genre": "Gothic",
+        "year_published": 1818,
+        "copies": 2
+      },
+      {
+        "id": 7,
+        "title": "Dracula",
+        "author": "Bram Stoker",
+        "genre": "Gothic",
+        "year_published": 1897,
+        "copies": 2
+      },
+      {
+        "id": 8,
+        "title": "The Picture of Dorian Gray",
+        "author": "Oscar Wilde",
+        "genre": "Gothic",
+        "year_published": 1890,
+        "copies": 2
+      },
+      {
+        "id": 9,
+        "title": "Great Expectations",
+        "author": "Charles Dickens",
+        "genre": "Drama",
+        "year_published": 1861,
+        "copies": 4
+      },
+      {
+        "id": 10,
+        "title": "A Christmas Carol",
+        "author": "Charles Dickens",
+        "genre": "Drama",
+        "year_published": 1843,
+        "copies": 2
+      },
+      {
+        "id": 11,
+        "title": "Middlemarch",
+        "author": "George Eliot",
+        "genre": "Drama",
+        "year_published": 1871,
+        "copies": 1
+      },
+      {
+        "id": 12,
+        "title": "North and South",
+        "author": "Elizabeth Gaskell",
+        "genre": "Drama",
+        "year_published": 1855,
+        "copies": 1
+      },
+      {
+        "id": 13,
+        "title": "The Time Machine",
+        "author": "H. G. Wells",
+        "genre": "Science fiction",
+        "year_published": 1895,
+        "copies": 2
+      },
+      {
+        "id": 14,
+        "title": "The War of the Worlds",
+        "author": "H. G. Wells",
+        "genre": "Science fiction",
+        "year_published": 1898,
+        "copies": 1
+      },
+      {
+        "id": 15,
+        "title": "Treasure Island",
+        "author": "Robert Louis Stevenson",
+        "genre": "Adventure",
+        "year_published": 1883,
+        "copies": 2
+      },
+      {
+        "id": 16,
+        "title": "Kidnapped",
+        "author": "Robert Louis Stevenson",
+        "genre": "Adventure",
+        "year_published": 1886,
+        "copies": 2
+      },
+      {
+        "id": 17,
+        "title": "Robinson Crusoe",
+        "author": "Daniel Defoe",
+        "genre": "Adventure",
+        "year_published": 1719,
+        "copies": 3
+      },
+      {
+        "id": 18,
+        "title": "The Hound of the Baskervilles",
+        "author": "Arthur Conan Doyle",
+        "genre": "Mystery",
+        "year_published": 1902,
+        "copies": 1
+      },
+      {
+        "id": 19,
+        "title": "The Moonstone",
+        "author": "Wilkie Collins",
+        "genre": "Mystery",
+        "year_published": 1868,
+        "copies": 4
+      },
+      {
+        "id": 20,
+        "title": "Alice's Adventures in Wonderland",
+        "author": "Lewis Carroll",
+        "genre": "Children's",
+        "year_published": 1865,
+        "copies": 2
+      },
+      {
+        "id": 21,
+        "title": "The Secret Garden",
+        "author": "Frances Hodgson Burnett",
+        "genre": "Children's",
+        "year_published": 1911,
+        "copies": 2
+      },
+      {
+        "id": 22,
+        "title": "The Wind in the Willows",
+        "author": "Kenneth Grahame",
+        "genre": "Children's",
+        "year_published": 1908,
+        "copies": 4
+      },
+      {
+        "id": 23,
+        "title": "The Railway Children",
+        "author": "E. Nesbit",
+        "genre": "Children's",
+        "year_published": 1906,
+        "copies": 1
+      },
+      {
+        "id": 24,
+        "title": "Black Beauty",
+        "author": "Anna Sewell",
+        "genre": "Children's",
+        "year_published": 1877,
+        "copies": 3
+      },
+      {
+        "id": 25,
+        "title": "Three Men in a Boat",
+        "author": "Jerome K. Jerome",
+        "genre": "Comedy",
+        "year_published": 1889,
+        "copies": 1
+      }
+    ],
+    "members": [
+      {
+        "id": 1,
+        "name": "Zara Byrne",
+        "email": "zara.byrne@example.com",
+        "phone": null,
+        "contact_by": "Email",
+        "joined_on": "2026-04-09"
+      },
+      {
+        "id": 2,
+        "name": "Tom Byrne",
+        "email": "tom.byrne@example.com",
+        "phone": "05372146",
+        "contact_by": "Email",
+        "joined_on": "2026-01-12"
+      },
+      {
+        "id": 3,
+        "name": "Ava Rahman",
+        "email": "ava.rahman@example.com",
+        "phone": "07521364",
+        "contact_by": "Email",
+        "joined_on": "2026-03-24"
+      },
+      {
+        "id": 4,
+        "name": "Amara Doyle",
+        "email": "amara.doyle@example.com",
+        "phone": null,
+        "contact_by": "Email",
+        "joined_on": "2026-06-11"
+      },
+      {
+        "id": 5,
+        "name": "Yusuf Byrne",
+        "email": "yusuf.byrne@example.com",
+        "phone": "06357412",
+        "contact_by": "Email",
+        "joined_on": "2026-04-15"
+      },
+      {
+        "id": 6,
+        "name": "Oscar Evans",
+        "email": "oscar.evans@example.com",
+        "phone": "03647215",
+        "contact_by": "Email",
+        "joined_on": "2026-02-17"
+      },
+      {
+        "id": 7,
+        "name": "Ella Moore",
+        "email": "ella.moore@example.com",
+        "phone": "05437621",
+        "contact_by": "Email",
+        "joined_on": "2026-01-08"
+      },
+      {
+        "id": 8,
+        "name": "Ciaran Evans",
+        "email": "ciaran.evans@example.com",
+        "phone": null,
+        "contact_by": "Email",
+        "joined_on": "2026-05-23"
+      },
+      {
+        "id": 9,
+        "name": "Isla Evans",
+        "email": "isla.evans@example.com",
+        "phone": null,
+        "contact_by": "Email",
+        "joined_on": "2026-05-25"
+      },
+      {
+        "id": 10,
+        "name": "Chloe Brown",
+        "email": "chloe.brown@example.com",
+        "phone": "05214376",
+        "contact_by": "Email",
+        "joined_on": "2026-05-16"
+      },
+      {
+        "id": 11,
+        "name": "Hannah Byrne",
+        "email": "hannah.byrne@example.com",
+        "phone": "07243165",
+        "contact_by": "Email",
+        "joined_on": "2026-06-01"
+      },
+      {
+        "id": 12,
+        "name": "Ruby Bell",
+        "email": "ruby.bell@example.com",
+        "phone": "05247361",
+        "contact_by": "Email",
+        "joined_on": "2026-03-14"
+      },
+      {
+        "id": 13,
+        "name": "Bea Wilson",
+        "email": "bea.wilson@example.com",
+        "phone": "01764235",
+        "contact_by": "Email",
+        "joined_on": "2026-06-09"
+      },
+      {
+        "id": 14,
+        "name": "Hannah Patel",
+        "email": "hannah.patel@example.com",
+        "phone": null,
+        "contact_by": "Email",
+        "joined_on": "2026-01-06"
+      },
+      {
+        "id": 15,
+        "name": "Owen Nguyen",
+        "email": "owen.nguyen@example.com",
+        "phone": "06543172",
+        "contact_by": "Email",
+        "joined_on": "2026-07-13"
+      },
+      {
+        "id": 16,
+        "name": "Yusuf Nguyen",
+        "email": "yusuf.nguyen@example.com",
+        "phone": "02347516",
+        "contact_by": "Email",
+        "joined_on": "2026-02-07"
+      },
+      {
+        "id": 17,
+        "name": "Mei Garcia",
+        "email": "mei.garcia@example.com",
+        "phone": "02716453",
+        "contact_by": "Email",
+        "joined_on": "2026-05-28"
+      },
+      {
+        "id": 18,
+        "name": "Hannah Moore",
+        "email": "hannah.moore@example.com",
+        "phone": "06735142",
+        "contact_by": "Email",
+        "joined_on": "2026-01-19"
+      }
+    ],
+    "loans": [
+      {
+        "id": 1,
+        "book_id": 12,
+        "member_id": 1,
+        "borrowed_on": "2026-10-07",
+        "due_on": "2026-10-28",
+        "returned_on": "2026-10-27"
+      },
+      {
+        "id": 2,
+        "book_id": 17,
+        "member_id": 1,
+        "borrowed_on": "2026-09-27",
+        "due_on": "2026-10-18",
+        "returned_on": null
+      },
+      {
+        "id": 3,
+        "book_id": 14,
+        "member_id": 1,
+        "borrowed_on": "2026-09-23",
+        "due_on": "2026-10-14",
+        "returned_on": "2026-09-26"
+      },
+      {
+        "id": 4,
+        "book_id": 20,
+        "member_id": 1,
+        "borrowed_on": "2026-10-21",
+        "due_on": "2026-11-11",
+        "returned_on": null
+      },
+      {
+        "id": 5,
+        "book_id": 20,
+        "member_id": 1,
+        "borrowed_on": "2026-09-02",
+        "due_on": "2026-09-23",
+        "returned_on": "2026-09-12"
+      },
+      {
+        "id": 6,
+        "book_id": 3,
+        "member_id": 2,
+        "borrowed_on": "2026-10-22",
+        "due_on": "2026-11-12",
+        "returned_on": null
+      },
+      {
+        "id": 7,
+        "book_id": 2,
+        "member_id": 3,
+        "borrowed_on": "2026-10-24",
+        "due_on": "2026-11-14",
+        "returned_on": null
+      },
+      {
+        "id": 8,
+        "book_id": 1,
+        "member_id": 3,
+        "borrowed_on": "2026-09-29",
+        "due_on": "2026-10-20",
+        "returned_on": null
+      },
+      {
+        "id": 9,
+        "book_id": 8,
+        "member_id": 4,
+        "borrowed_on": "2026-09-18",
+        "due_on": "2026-10-09",
+        "returned_on": null
+      },
+      {
+        "id": 10,
+        "book_id": 6,
+        "member_id": 4,
+        "borrowed_on": "2026-09-23",
+        "due_on": "2026-10-14",
+        "returned_on": "2026-10-05"
+      },
+      {
+        "id": 11,
+        "book_id": 9,
+        "member_id": 5,
+        "borrowed_on": "2026-10-04",
+        "due_on": "2026-10-25",
+        "returned_on": null
+      },
+      {
+        "id": 12,
+        "book_id": 15,
+        "member_id": 6,
+        "borrowed_on": "2026-10-15",
+        "due_on": "2026-11-05",
+        "returned_on": "2026-10-28"
+      },
+      {
+        "id": 13,
+        "book_id": 4,
+        "member_id": 6,
+        "borrowed_on": "2026-09-02",
+        "due_on": "2026-09-23",
+        "returned_on": "2026-09-14"
+      },
+      {
+        "id": 14,
+        "book_id": 7,
+        "member_id": 7,
+        "borrowed_on": "2026-09-17",
+        "due_on": "2026-10-08",
+        "returned_on": "2026-09-23"
+      },
+      {
+        "id": 15,
+        "book_id": 24,
+        "member_id": 7,
+        "borrowed_on": "2026-10-03",
+        "due_on": "2026-10-24",
+        "returned_on": null
+      },
+      {
+        "id": 16,
+        "book_id": 14,
+        "member_id": 7,
+        "borrowed_on": "2026-10-23",
+        "due_on": "2026-11-13",
+        "returned_on": "2026-10-26"
+      },
+      {
+        "id": 17,
+        "book_id": 13,
+        "member_id": 7,
+        "borrowed_on": "2026-09-10",
+        "due_on": "2026-10-01",
+        "returned_on": null
+      },
+      {
+        "id": 18,
+        "book_id": 15,
+        "member_id": 8,
+        "borrowed_on": "2026-10-16",
+        "due_on": "2026-11-06",
+        "returned_on": null
+      },
+      {
+        "id": 19,
+        "book_id": 21,
+        "member_id": 9,
+        "borrowed_on": "2026-10-22",
+        "due_on": "2026-11-12",
+        "returned_on": null
+      },
+      {
+        "id": 20,
+        "book_id": 17,
+        "member_id": 10,
+        "borrowed_on": "2026-10-12",
+        "due_on": "2026-11-02",
+        "returned_on": "2026-10-15"
+      },
+      {
+        "id": 21,
+        "book_id": 22,
+        "member_id": 11,
+        "borrowed_on": "2026-10-11",
+        "due_on": "2026-11-01",
+        "returned_on": "2026-10-27"
+      },
+      {
+        "id": 22,
+        "book_id": 10,
+        "member_id": 11,
+        "borrowed_on": "2026-09-09",
+        "due_on": "2026-09-30",
+        "returned_on": null
+      },
+      {
+        "id": 23,
+        "book_id": 10,
+        "member_id": 11,
+        "borrowed_on": "2026-09-05",
+        "due_on": "2026-09-26",
+        "returned_on": "2026-09-10"
+      },
+      {
+        "id": 24,
+        "book_id": 24,
+        "member_id": 12,
+        "borrowed_on": "2026-09-11",
+        "due_on": "2026-10-02",
+        "returned_on": "2026-09-27"
+      },
+      {
+        "id": 25,
+        "book_id": 5,
+        "member_id": 12,
+        "borrowed_on": "2026-09-01",
+        "due_on": "2026-09-22",
+        "returned_on": null
+      },
+      {
+        "id": 26,
+        "book_id": 19,
+        "member_id": 14,
+        "borrowed_on": "2026-09-30",
+        "due_on": "2026-10-21",
+        "returned_on": null
+      },
+      {
+        "id": 27,
+        "book_id": 7,
+        "member_id": 16,
+        "borrowed_on": "2026-09-23",
+        "due_on": "2026-10-14",
+        "returned_on": "2026-09-29"
+      },
+      {
+        "id": 28,
+        "book_id": 22,
+        "member_id": 16,
+        "borrowed_on": "2026-10-28",
+        "due_on": "2026-11-18",
+        "returned_on": null
+      },
+      {
+        "id": 29,
+        "book_id": 16,
+        "member_id": 16,
+        "borrowed_on": "2026-09-07",
+        "due_on": "2026-09-28",
+        "returned_on": "2026-10-01"
+      },
+      {
+        "id": 30,
+        "book_id": 17,
+        "member_id": 16,
+        "borrowed_on": "2026-10-02",
+        "due_on": "2026-10-23",
+        "returned_on": "2026-10-05"
+      },
+      {
+        "id": 31,
+        "book_id": 10,
+        "member_id": 17,
+        "borrowed_on": "2026-09-02",
+        "due_on": "2026-09-23",
+        "returned_on": "2026-09-10"
+      },
+      {
+        "id": 32,
+        "book_id": 11,
+        "member_id": 17,
+        "borrowed_on": "2026-10-22",
+        "due_on": "2026-11-12",
+        "returned_on": null
+      },
+      {
+        "id": 33,
+        "book_id": 11,
+        "member_id": 17,
+        "borrowed_on": "2026-09-28",
+        "due_on": "2026-10-19",
+        "returned_on": "2026-10-07"
+      },
+      {
+        "id": 34,
+        "book_id": 4,
+        "member_id": 17,
+        "borrowed_on": "2026-10-24",
+        "due_on": "2026-11-14",
+        "returned_on": null
+      },
+      {
+        "id": 35,
+        "book_id": 22,
+        "member_id": 18,
+        "borrowed_on": "2026-10-05",
+        "due_on": "2026-10-26",
+        "returned_on": null
+      },
+      {
+        "id": 36,
+        "book_id": 18,
+        "member_id": 18,
+        "borrowed_on": "2026-09-16",
+        "due_on": "2026-10-07",
+        "returned_on": null
+      },
+      {
+        "id": 37,
+        "book_id": 3,
+        "member_id": 18,
+        "borrowed_on": "2026-09-09",
+        "due_on": "2026-09-30",
+        "returned_on": "2026-09-17"
+      }
+    ]
+  }
+}

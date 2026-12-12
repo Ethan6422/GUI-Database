@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Members{% endblock %}
+{% block content %}
+
+<div class="d-flex flex-wrap justify-content-between align-itens-center gap-2 mb-4">
+  <div>
+      <h1 class="mb-1">Members</h1>
+      <p class="text-body-secondary mb-0">Every member of the library, and their information.</p>         <!--Subtitle appears at the top of the table-->
+  </div>
+</div>
+
+<p><a class="btn btn-primary" href="{{ url_for('new_member') }}">Add a member</a></p>
+<div class="table-responsive">
+  <table class="table table-striped table-hover align-middle">
+    <caption>All members, sorted by name</caption>                  <!--Caption appears at the bottom of the table-->
+      <thead class="table-light">
+      <tr>
+        <th scope="col">Name</th>                               <!--START-->
+        <th scope="col">Email</th>
+        <th scope="col">Phone</th>
+        <th scope="col">Preferred Contact Method</th>
+        <th scope="col" class="text-end">Joined On</th>
+        <th scope="col" class="text-end">Actions</th>         <!--END: Table headings-->
+      </tr>
+    </thead>
+    
+    <tbody>
+      {% for member in members %}                               <!--For loop adds values to the table-->
+      <tr>
+        <td><a href="{{ url_for('show_member', member_id=member.id) }}">{{ member.name }}</a></td>      <!--Allows clicking on the Member ID to redirect to member_details.html-->
+        <td>{{ member.email }}</td>
+        <td>{{ member.phone }}</td>
+        <td class="text-end">{{ member.contact_by }}</td>
+        <td class="text-end">{{ member.joined_on }}</td>
+        <td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('edit_member', member_id=member.id) }}">Edit</a></td>    <!--Button to allow the user to edit a specific member-->
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

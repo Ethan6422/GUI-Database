@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Add a new member{% endblock %}
+{%block content %}
+<h1>{{ heading }}</h1>          <!--Allows the heading to change depeiding on if the user is adding or editing a form-->
+
+{% if errors %}                                      <!--START-->
+<div class="alert alert-danger">
+    <p>Please fix these problems:</p>
+    <ul>
+        {% for error in errors %}
+        <li>{{ error }}</li>
+        {% endfor %}                                 <!--END: Sends an error box back if bad data has been added. Data is not added to the database-->
+    </ul>
+</div>
+{% endif %}
+
+<form method="post">                                 <!--Boxes for the user to insert data. Validation is handled in app.py-->
+    <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input id="name" name="name" class="form-control" value="{{ values.name }}" required maxlength="200">
+    </div>
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input id="email" name="email" class="form-control" value="{{ values.email }}" required maxlength="200">
+    </div>
+    <div class="mb-3">
+        <label for="phone" class="form-label">Phone</label>
+        <input id="phone" name="phone" class="form-control" value="{{ values.phone or '' }}" maxlength="15">
+    </div>
+    <div class="mb-3">
+        <label for="contact_by" class="form-label">Select a Preferred Contact Method</label>
+        <select id="contact_by" name="contact_by" class="form-select" required>
+            <option value="Email" {% if values.contact_by == "Email" %}selected{% endif %}>Email</option>
+            <option value="Phone" {% if values.contact_by == "Phone" %}selected{% endif %}>Phone</option>
+            <option value="Letter" {% if values.contact_by == "Letter" %}selected{% endif %}>Letter</option>
+            <option value="Any" {% if values.contact_by == "Any" %}selected{% endif %}>Any</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="joined_on" class="form-label">Joined On</label>
+        <input id="joined_on" name="joined_on" type="date" class="form-control" value="{{ values.joined_on }}" required>
+    </div>
+    <button class="btn btn-primary">Save</button>
+</form>
+{% endblock %}
