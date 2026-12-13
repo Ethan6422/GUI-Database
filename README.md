@@ -26,4 +26,4 @@ The database has been fully set up!
 
 # DISCLAIMER
 
-This project is for educational use only. Any and all resemblance to any existing library database or GUI is purely coincidental, and all books used are free-use books, not mired with copyright laws.
+This project is for educational use only. Any and all resemblance to any existing library database or GUI is purely coincidental, and all books used in the database are in the public domain. No copyright laws have been breached.
